@@ -2,7 +2,7 @@
 
 All notable changes of GetSimple Legacy CMS will be documented in this file.
 
-## [Unreleased]
+## [2026.1.0-alpha.3] - 2026.12.27
 
 ### Added
 
@@ -12,6 +12,7 @@ All notable changes of GetSimple Legacy CMS will be documented in this file.
 
 - Function `load_components()` replaced with the function `get_components_data()`. Function `get_component_data()` returns SimpleXMLElements object or null. All functions using function `load_components()` have been updated.
 - Add `$params` parameter to the function `find_url()` for query string generation.
+- Function `sendmail()` will return `error` if `GSFROMEMAIL` defined by is not valid email adress.
 
 ## [2026.1.0-alpha.2] - 2025.12.22
 

@@ -166,25 +166,28 @@ function email_template($message) {
  * @param string $message
  * @return string
  */
-function sendmail($to,$subject,$message) {
-	
+function sendmail($to, $subject, $message) {
+
 	$message = email_template($message);
 
-	if (defined('GSFROMEMAIL')){
-		$fromemail = GSFROMEMAIL; 
+	if (defined('GSFROMEMAIL') && check_email_address(GSFROMEMAIL)) {
+		$fromemail = GSFROMEMAIL;
+	} elseif (!empty($_SERVER['SERVER_ADMIN']) && check_email_address($_SERVER['SERVER_ADMIN'])) {
+		$fromemail = $_SERVER['SERVER_ADMIN'];
+	} elseif (!empty($_SERVER['SERVER_NAME'])) {
+		$fromemail = 'noreply@' . $_SERVER['SERVER_NAME'];
 	} else {
-		if(!empty($_SERVER['SERVER_ADMIN']) && check_email_address($_SERVER['SERVER_ADMIN'])) $fromemail = $_SERVER['SERVER_ADMIN'];
-		else $fromemail =  'noreply@'.$_SERVER['SERVER_NAME'];
+		return 'error';
 	}
 
 	global $EMAIL;
-	$headers  ='"MIME-Version: 1.0' . PHP_EOL;
-	$headers .= 'Content-Type: text/html; charset=UTF-8' . PHP_EOL;
-	$headers .= 'From: '.$fromemail . PHP_EOL;
-  	$headers .= 'Reply-To: '.$fromemail . PHP_EOL;
-  	$headers .= 'Return-Path: '.$fromemail . PHP_EOL;
-	
-	if( @mail($to,'=?UTF-8?B?'.base64_encode($subject).'?=',"$message",$headers) ) {
+	$headers  ='MIME-Version: 1.0' . "\r\n";
+	$headers .= 'Content-Type: text/html; charset=UTF-8' . "\r\n";
+	$headers .= 'From: ' . $fromemail . "\r\n";
+	$headers .= 'Reply-To: ' . $fromemail . "\r\n";
+	$headers .= 'Return-Path: ' . $fromemail . "\r\n";
+
+	if (@mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', "$message", $headers)) {
 		return 'success';
 	} else {
 		return 'error';

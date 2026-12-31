@@ -2,6 +2,26 @@
 
 All notable changes of GetSimple Legacy CMS will be documented in this file.
 
+## [2026.1.0] - 2026.12.31
+
+### Added
+
+- New *Maintenance Mode* feature allows to safely perform updates, deployments, or fixes without disrupting the public user experience or corrupting data.
+- New constant `GS_404_CUSTOM_SLUG` allows to define a custom 404 error page slug.
+- New constant `GS_503_CUSTOM_SLUG` allows to define a custom 503 maintenance mode page slug.
+- New constant `GS_404_CUSTOM_SLUG_REDIRECT` enables redirect on 404 errors to the page defined by `GS_404_CUSTOM_SLUG`.
+- Display the state of the `GSCANONICAL` constant on the *Website Health Check* page.
+- Display the values of the `GS_404_CUSTOM_SLUG` and `GS_503_CUSTOM_SLUG` constants on the *Website Health Check* page, including the state of `GS_404_CUSTOM_SLUG_REDIRECT`.
+- New function `is_maintenance_mode()` checks if website maintenance mode is enabled.
+
+### Changed
+
+- Replace function `load_components()` with `get_components_data()`. The new function returns a `SimpleXMLElement` object or `null`. Update all functions that previously used `load_components()`.
+- Add `$params` parameter to the function `find_url()` to support query string generation.
+- Function `sendmail()` returns `error` if the email address defined by `GSFROMEMAIL` is invalid.
+- Update function `generate_sitemap()` to exclude custom 404 and 503 error pages from `sitemap.xml`.
+- Function `getTransliteration()` uses a static variable to cache its result.
+
 ## [2026.1.0-alpha.3] - 2026.12.27
 
 ### Added
@@ -12,7 +32,7 @@ All notable changes of GetSimple Legacy CMS will be documented in this file.
 
 - Function `load_components()` replaced with the function `get_components_data()`. Function `get_component_data()` returns SimpleXMLElements object or null. All functions using function `load_components()` have been updated.
 - Add `$params` parameter to the function `find_url()` for query string generation.
-- Function `sendmail()` will return `error` if `GSFROMEMAIL` defined by is not valid email adress.
+- Function `sendmail()` will return `error` if `GSFROMEMAIL` defined but is not valid email adress.
 
 ## [2026.1.0-alpha.2] - 2025.12.22
 
